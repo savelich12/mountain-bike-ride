@@ -1,0 +1,107 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Mountain Bike Ride</title>
+    <meta name="description" content="Спокойная игра про горный велосипед: катайся, зарабатывай и открывай новые карты и велосипеды." />
+    <meta name="theme-color" content="#dce8dc" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Bike Ride" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Mountain Bike Ride</div>
+          <div class="brand-sub">спокойная поездка по холмам</div>
+        </div>
+        <div class="wallet" aria-label="Баланс">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <span id="wallet">0</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="game-panel">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="game" width="960" height="540" aria-label="Игровое поле" role="img"></canvas>
+            <div class="hud">
+              <div class="hud-pill"><span class="hud-label">Карта</span> <span id="hud-map">-</span></div>
+              <div class="hud-pill"><span class="hud-label">Дистанция</span> <span id="hud-dist">0 м</span></div>
+              <div class="hud-pill"><span class="hud-label">Заезд</span> <span id="hud-run">+0</span></div>
+            </div>
+            <div class="overlay" id="overlay">
+              <div class="overlay-card">
+                <div class="overlay-title" id="overlay-title">Готовы к поездке?</div>
+                <p class="overlay-text" id="overlay-text">Нажмите «Старт», чтобы начать заезд. Управляйте газом и наклоном велосипеда.</p>
+                <button class="btn primary" id="start-btn">Старт</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls" aria-label="Управление">
+            <div class="controls-left">
+              <button class="ctrl-btn" id="btn-left" aria-label="Наклон назад">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l-5 5 5 5V7zm5 0l-5 5 5 5V7zm5 10V7l-5 5 5 5z" fill="currentColor"/></svg>
+                <span>Наклон</span>
+              </button>
+              <button class="ctrl-btn" id="btn-right" aria-label="Наклон вперёд">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10l5-5-5-5zm5 0v10l5-5-5-5zm5 0v10l5-5-5-5z" fill="currentColor"/></svg>
+                <span>Наклон</span>
+              </button>
+            </div>
+            <div class="controls-right">
+              <button class="ctrl-btn" id="btn-brake" aria-label="Тормоз">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7V5zm7 0h3v14h-3V5z" fill="currentColor"/></svg>
+                <span>Тормоз</span>
+              </button>
+              <button class="ctrl-btn accent" id="btn-gas" aria-label="Газ">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l9 7-9 7V5z" fill="currentColor"/></svg>
+                <span>Газ</span>
+              </button>
+            </div>
+          </div>
+          <p class="controls-hint">На клавиатуре: ← → наклон, ↑ газ, ↓ тормоз, пробел — пауза.</p>
+        </section>
+
+        <section class="side-panel">
+          <div class="card">
+            <div class="card-head">
+              <h2>Карты</h2>
+              <p class="muted">Спокойные маршруты с разным рельефом</p>
+            </div>
+            <div id="map-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Велосипеды</h2>
+              <p class="muted">Улучшайте скорость и устойчивость</p>
+            </div>
+            <div id="bike-list" class="item-list"></div>
+          </div>
+
+          <div class="card note">
+            <p class="muted small">Прогресс сохраняется на этом устройстве. Игра открывается прямо в браузере.</p>
+            <button class="btn ghost" id="reset-btn">Сбросить прогресс</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

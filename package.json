@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@opencode/sdk": "^2.4.5"
+  },
+  "scripts": {
+    "dev": "bun index.ts",
+    "practice": "bun practice.ts",
+    "watch": "bun --watch practice.ts",
+    "game": "bun --hot server.ts",
+    "build": "bun build.ts"
+  }
+}
